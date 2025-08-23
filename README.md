@@ -19,8 +19,8 @@ npm run dev
 Open [http://localhost:3000](http://localhost:3000).
 
 ## 🌍 Deployment
-Push to `main` branch → auto deploys to **Production** on Vercel.  
-Push to `dev` branch → auto deploys to **Staging** on Vercel.
+Push to `main` branch → auto deploys to neo-v6-ea-godmode-final-rki7 on Vercel.  
+Push to `dev` branch → auto deploys to neo-v6-ea-godmode-final-rki7 on Vercel.
 
 ### 🔧 Environments
 - **Development:** `.env.local`  
@@ -39,4 +39,4 @@ NEXT_PUBLIC_API_URL=https://staging.api.example.com
 NEXT_PUBLIC_APP_ENV=staging
 ```
 
-For production, configure these securely in Vercel’s **Environment Variables** settings.
+For production, configure these securely in Vercel’s **Environment Variables** settings 
