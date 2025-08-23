@@ -1,0 +1,56 @@
+#!/usr/bin/env bash set -euo pipefail
+
+--- CONFIG ---
+
+why: single place to change names/urls
+
+REPO_NAME="neo-v6-final" GH_USERNAME="your-github-username"        # e.g. octocat GH_REPO_URL="https://github.com/${GH_USERNAME}/${REPO_NAME}.git" ZIP_PATH="/Projects/${REPO_NAME}"
+
+--- PREP LOCAL FOLDER ---
+
+mkdir -p "$(dirname "$WORKDIR")" rm -rf "$WORKDIR" unzip -q "$ZIP_PATH" -d "$WORKDIR-temp"
+
+move inner folder up if zip extracts a parent dir
+
+INNER_DIR=$(find "$WORKDIR-temp" -maxdepth 1 -mindepth 1 -type d | head -n1) mv "$INNER_DIR" "$WORKDIR" rm -rf "$WORKDIR-temp"
+
+--- INIT GIT & PUSH ---
+
+cd "$WORKDIR"
+
+git init git add . git commit -m "Initial commit: Neo V6 EA Godmode"
+
+git branch -M main
+
+git remote add origin "$GH_REPO_URL"
+
+if repo not created yet, create it first via GitHub UI
+
+git push -u origin main
+
+--- REMINDERS ---
+
+cat <<"EOF"
+
+Next steps (UI):
+
+1. Vercel → New Project → Import from GitHub → select ${REPO_NAME}.
+
+
+2. Settings → General → Root Directory = "/" (where package.json & pages/ live).
+
+
+3. Settings → Environment Variables:
+
+NEXT_PUBLIC_API_URL (production)
+
+NEXT_PUBLIC_APP_ENV=production
+
+
+
+4. (Optional) Domains → assign staging domain to dev branch.
+
+
+5. Push to main → auto-deploys to production. EOF
+
+
